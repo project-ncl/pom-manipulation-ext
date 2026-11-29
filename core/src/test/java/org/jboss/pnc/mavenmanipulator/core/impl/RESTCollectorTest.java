@@ -204,4 +204,53 @@ public class RESTCollectorTest {
             assertThat(e.getMessage().contains("has no base component after SNAPSHOT removal"), equalTo(true));
         }
     }
+
+    @Test
+    public void collect_doesNotLookUpProjectVersions_whenVersioningIsDisabled()
+            throws Exception {
+        // nothing listens there: any REST call would fail the collector
+        final ManipulationSession session = TestUtils.createSession(restPropertiesWithVersionModification("false"));
+        final RESTCollector collector = new RESTCollector();
+        collector.init(session);
+
+        collector.applyChanges(Collections.singletonList(project(session)));
+
+        assertThat(session.getState(VersioningState.class).getRESTMetadata().isEmpty(), equalTo(true));
+    }
+
+    @Test
+    public void collect_looksUpProjectVersions_whenVersioningIsEnabled()
+            throws Exception {
+        final ManipulationSession session = TestUtils.createSession(restPropertiesWithVersionModification("true"));
+        final RESTCollector collector = new RESTCollector();
+        collector.init(session);
+
+        try {
+            collector.applyChanges(Collections.singletonList(project(session)));
+            fail("Expected the project version lookup to reach the (absent) REST server");
+        } catch (ManipulationException e) {
+            assertThat(e.getMessage().contains("Received response status"), equalTo(true));
+        }
+    }
+
+    private static Properties restPropertiesWithVersionModification(String versionModification) {
+        final Properties props = new Properties();
+        props.setProperty(RESTState.REST_URL, "http://127.0.0.1:1/rest");
+        props.setProperty(DependencyState.DEPENDENCY_SOURCE, "NONE");
+        props.setProperty(VersioningState.INCREMENT_SERIAL_SUFFIX_SYSPROP, "redhat");
+        props.setProperty(VersioningState.VERSION_MODIFICATION, versionModification);
+        return props;
+    }
+
+    private Project project(ManipulationSession session) throws Exception {
+        final Model model = new Model();
+        model.setGroupId("org.jboss.pnc");
+        model.setArtifactId("test-project");
+        model.setVersion("1.0");
+
+        final Project project = new Project(session, temp.newFile("pom.xml"), model);
+        project.setInheritanceRoot(true);
+        project.setExecutionRoot();
+        return project;
+    }
 }

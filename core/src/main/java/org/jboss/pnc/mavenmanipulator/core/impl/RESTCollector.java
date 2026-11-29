@@ -136,13 +136,19 @@ public class RESTCollector
         } else {
             vRestResult = Collections.emptyMap();
         }
-        logger.debug(
-                "Passing {} Project GAVs into the REST client api {}",
-                restLookupProjectVersionParamList.size(),
-                restLookupProjectVersionParamList);
-        Map<ProjectVersionRef, String> pvResultResult = state.getVersionTranslator()
-                .lookupProjectVersions(restLookupProjectVersionParamList);
-        logger.info("REST Client returned for project versions: {}", pvResultResult);
+        Map<ProjectVersionRef, String> pvResultResult;
+        // The project versions only feed the incremental suffix: skip the lookup when versioning is disabled
+        if (vs.isEnabled()) {
+            logger.debug(
+                    "Passing {} Project GAVs into the REST client api {}",
+                    restLookupProjectVersionParamList.size(),
+                    restLookupProjectVersionParamList);
+            pvResultResult = state.getVersionTranslator().lookupProjectVersions(restLookupProjectVersionParamList);
+            logger.info("REST Client returned for project versions: {}", pvResultResult);
+        } else {
+            logger.info("Versioning is disabled: not looking up project versions");
+            pvResultResult = Collections.emptyMap();
+        }
 
         Map<ProjectRef, Set<String>> versionStates = new HashMap<>();
         pvResultResult.forEach((key, value) -> {
