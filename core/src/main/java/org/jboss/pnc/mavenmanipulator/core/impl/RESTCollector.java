@@ -137,7 +137,8 @@ public class RESTCollector
             vRestResult = Collections.emptyMap();
         }
         Map<ProjectVersionRef, String> pvResultResult;
-        // The project versions only feed the incremental suffix: skip the lookup when versioning is disabled
+        // The project versions are used for the incremental suffix and to align references to project GAs. Both only
+        // matter when the version is modified: skip the lookup when versioning is disabled.
         if (vs.isEnabled()) {
             logger.debug(
                     "Passing {} Project GAVs into the REST client api {}",
