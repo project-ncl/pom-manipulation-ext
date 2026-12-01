@@ -98,6 +98,12 @@
 
     <groovyVersion>3.0.25</groovyVersion>
     <unirestVersion>3.14.5</unirestVersion>
+    <!--
+      Overrides for transitive dependencies of json-path (via json-smart -> accessors-smart).
+      maven-core is marked provided in library modules (io, core), so downstream consumers do not
+      inherit maven-core's ASM version. This override ensures PME and its consumers resolve a non-vulnerable ASM version.
+    -->
+    <asmVersion>9.11.1</asmVersion>
     <jsonPathVersion>2.10.0</jsonPathVersion>
     <jsonSmartVersion>2.6.1</jsonSmartVersion>
     <slf4jVersion>2.0.20</slf4jVersion>
@@ -244,6 +250,16 @@
         <artifactId>aether-api</artifactId>
         <version>1.1.0</version>
         <scope>provided</scope>
+      </dependency>
+
+      <!--
+        Transitive dependency of json-path (via json-smart -> accessors-smart). Overridden to pick up CVE fixes.
+        Also shaded into the ext jar (see ext/pom.xml).
+      -->
+      <dependency>
+        <groupId>org.ow2.asm</groupId>
+        <artifactId>asm</artifactId>
+        <version>${asmVersion}</version>
       </dependency>
 
       <dependency>
