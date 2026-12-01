@@ -107,6 +107,19 @@
       <groupId>com.jayway.jsonpath</groupId>
       <artifactId>json-path</artifactId>
     </dependency>
+    <!--
+      Explicitly declared to force fixed versions (json-smart:2.6.1, asm:9.11.1) for downstream consumers.
+      Otherwise, transitive resolution from json-path leaks vulnerable json-smart 2.6.0 and asm 9.7.1
+      because maven-core is provided and parent dependencyManagement is not applied to core consumers.
+    -->
+    <dependency>
+      <groupId>net.minidev</groupId>
+      <artifactId>json-smart</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.ow2.asm</groupId>
+      <artifactId>asm</artifactId>
+    </dependency>
 
     <dependency>
       <groupId>org.apache.commons</groupId>
