@@ -90,7 +90,7 @@
     <maven.min.version>3.3.9</maven.min.version>
     <jdk.min.version>11</jdk.min.version>
 
-    <mavenVersion>3.10.2</mavenVersion>
+    <mavenVersion>3.10.3</mavenVersion>
     <atlasVersion>1.2.4</atlasVersion>
     <daVersion>4.0.0</daVersion>
     <galleyVersion>1.24</galleyVersion>
