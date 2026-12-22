@@ -63,7 +63,7 @@ jobs:
             upload_artifacts: true
           - maven-version: 3.10.0
             java-version: '17'
-    uses: project-ncl/shared-github-actions/.github/workflows/maven-ci.yml@fdb1cca052bd9378c4207921f86a86bee651e205 # v0.0.29
+    uses: project-ncl/shared-github-actions/.github/workflows/maven-ci.yml@c01766dcb14243767bb9763d82f437b4ad93e9dd # v0.0.30
     with:
       build_command: mvn -B -V clean install -Prun-its ${{ matrix.profile }}
       java_version: ${{ matrix.java-version }}
