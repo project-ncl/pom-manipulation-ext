@@ -13,7 +13,7 @@ jobs:
     call-release-job:
       permissions:
         contents: write # needed to push commit and tag back to the repository
-      uses: project-ncl/shared-github-actions/.github/workflows/maven-release.yml@fdb1cca052bd9378c4207921f86a86bee651e205 # v0.0.29
+      uses: project-ncl/shared-github-actions/.github/workflows/maven-release.yml@c01766dcb14243767bb9763d82f437b4ad93e9dd # v0.0.30
       with:
         java_version: 17
         ref_to_release: ${{ inputs.ref_to_release }}
