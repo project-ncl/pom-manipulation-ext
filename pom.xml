@@ -116,7 +116,7 @@
 
     <version.animal-sniffer>1.29.2</version.animal-sniffer>
 
-    <jacksonVersion>2.23.0</jacksonVersion>
+    <jacksonVersion>2.23.1</jacksonVersion>
     <argLine/>
     <surefireSecurityManager/>
 
